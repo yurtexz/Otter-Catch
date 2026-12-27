@@ -76,7 +76,7 @@ wait_time = 1.5
 autostart = true
 
 [node name="Muellebajo" type="Sprite2D" parent="Mundo"]
-z_index = 80
+z_index = 5
 position = Vector2(916.008, 1112.25)
 scale = Vector2(3.19021, 1.84239)
 texture = ExtResource("8_n4c2b")
