@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://qh1xv3v0uaa0"]
+
+[ext_resource type="Script" uid="uid://cei3gg845pmxu" path="res://scripts/game/Pelotita.gd" id="1_dg0la"]
+[ext_resource type="Texture2D" uid="uid://c0m5lgvoc1obk" path="res://assets/sprites/enemies/Proyectil.png" id="1_jnbyh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dg0la"]
+radius = 6.0
+
+[node name="Pelotita" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_dg0la")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(9.53674e-07, 9.53674e-07)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("1_jnbyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, -1)
+shape = SubResource("CircleShape2D_dg0la")

@@ -1,7 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://ccbub1744xuds"]
+[gd_scene format=3 uid="uid://du5p320ak3nn"]
 
 [ext_resource type="Texture2D" uid="uid://f1m6q0iht3r6" path="res://Assets/ucn_bg.png" id="1_fu7sn"]
-[ext_resource type="Script" uid="uid://p4od6mcjtl0a" path="res://main_menu.gd" id="1_main"]
+[ext_resource type="Script" path="res://main_menu.gd" id="1_main"]
 [ext_resource type="Texture2D" uid="uid://57dxdlhd5s43" path="res://Assets/ottercatchpng.png" id="2_jix8l"]
 [ext_resource type="FontFile" uid="uid://2koqa65t8i4b" path="res://Assets/connection_ii/ConnectionII.otf" id="3_glbon"]
 
@@ -21,7 +21,7 @@ corner_radius_bottom_left = 16
 shadow_size = 5
 shadow_offset = Vector2(0, 3.41)
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=633871796]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -36,7 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=719238337]
 layout_mode = 1
 anchors_preset = -1
 offset_left = -276.0
@@ -48,7 +48,7 @@ grow_vertical = 2
 scale = Vector2(1.03669, 1.24919)
 theme_override_styles/panel = SubResource("StyleBoxTexture_nlkkf")
 
-[node name="Panel2" type="Panel" parent="Panel"]
+[node name="Panel2" type="Panel" parent="Panel" unique_id=315593607]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 100.319
@@ -58,7 +58,7 @@ offset_bottom = 296.808
 scale = Vector2(1.21501, 1.21501)
 theme_override_styles/panel = SubResource("StyleBoxTexture_qe12f")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1040509990]
 layout_mode = 1
 offset_left = -108.0
 offset_top = -83.0
@@ -67,7 +67,7 @@ offset_bottom = 168.0
 scale = Vector2(1.19913, 1.19913)
 theme_override_constants/separation = 17
 
-[node name="Button" type="Button" parent="VBoxContainer"]
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1405508251]
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -76,7 +76,7 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_8qtwp")
 text = "Start"
 
-[node name="Button2" type="Button" parent="VBoxContainer"]
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=687254545]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -85,7 +85,7 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_8qtwp")
 text = "Settings"
 
-[node name="Button3" type="Button" parent="VBoxContainer"]
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1545778278]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
