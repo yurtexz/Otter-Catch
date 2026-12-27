@@ -20,12 +20,15 @@ var tween: Tween
 var fish_caught_count: int = 0 # pa contar los peces capturados
 
 func _ready() -> void:
-	# Asegurar que la cuerda se vea
-	line.width = max(2.0, line.width)
+	# Asegurar que la cuerda se vea siempre por encima del escenario
+	line.width = max(6.0, line.width)
+	line.antialiased = false
 	if line.default_color == Color(1,1,1,1): # si está blanco puro y tu fondo es claro, ponlo oscuro
 		line.default_color = Color8(40, 25, 10)
-	line.z_index = max(8, line.z_index)
-	bait.z_index = max(10, bait.z_index)
+	line.z_as_relative = false
+	line.z_index = 90
+	bait.z_as_relative = false
+	bait.z_index = 91
 	
 	rope_len = level_lengths[0]
 	_redraw()
