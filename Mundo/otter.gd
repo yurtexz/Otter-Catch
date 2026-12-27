@@ -209,7 +209,7 @@ func game_over():
 	get_tree().paused = true
 	
 	
-func take_hit(source: String = "") -> void:
+func take_hit(_source: String = "") -> void:
 	vida -= 1
 	cor1.visible = vida >= 1
 	cor2.visible = vida >= 2

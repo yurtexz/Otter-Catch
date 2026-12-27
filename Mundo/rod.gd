@@ -88,12 +88,7 @@ func notify_fish_caught() -> void:
 	var hud = get_tree().current_scene.get_node("UILayer/HUD")
 	if hud and hud.has_method("set_fish_count"):
 		hud.set_fish_count(fish_caught_count)
-	var payload := {"type":"attack"}
 	ScoreManager.score += cantidad
-	if(fish_caught_count%5 == 0 and dorado_en == false):
-		Network.send_game_data(payload)
-	elif(dorado_en):
-		Network.send_game_data(payload)
 	
 	
 	

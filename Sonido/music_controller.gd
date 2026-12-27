@@ -8,12 +8,11 @@ var music_volume := 0.0
 
 
 func _ready():
-	add_child(player)
 	# Detectar cambio de escena
 	get_tree().tree_changed.connect(_on_scene_changed)
 	load_settings()
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not player.playing:
 		player.play()
 func set_music_volume(value: float):
@@ -36,8 +35,6 @@ func _on_scene_changed(data = null):
 		_play_music(music_menu)
 
 	elif "thegame" in path.to_lower():
-		_play_music(music_nivel)
-	elif "juegomultiplayer" in path.to_lower():
 		_play_music(music_nivel)
 	else:
 		_play_music(music_menu)
@@ -63,8 +60,6 @@ func load_settings():
 
 	if err != OK:
 		print("AudioManager: No settings file found, using defaults.")
-		
-		music_volume = music_volume
 		return
 
 	music_volume = config.get_value("audio", "music_volume", music_volume) 

@@ -5,10 +5,7 @@ extends Node
 @onready var recoger_pez: AudioStreamPlayer = $"Recoger pez"
 @onready var recoger_dorado: AudioStreamPlayer = $"Recoger dorado"
 @onready var cristal_roto: AudioStreamPlayer = $"cristal roto"
-@onready var spawn_buzo: AudioStreamPlayer = $"spawn buzo"
 @onready var perder: AudioStreamPlayer = $perder
-@onready var corte: AudioStreamPlayer = $corte
-@onready var win: AudioStreamPlayer = $win
 
 
 var sfx_volume := 0.0
@@ -55,11 +52,5 @@ func pezcardorado():
 	recoger_dorado.play()
 func sonarCristal():
 	cristal_roto.play()
-func sonarBuzo():
-	spawn_buzo.play()
 func perdiste():
 	perder.play()
-func cortar():
-	corte.play()
-func clap():
-	win.play()
