@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var base_speed: float = 150
 @export var pelotita_scene: PackedScene
 @export var speed_per_fish: float = 15.0
-@onready var hud := get_tree().current_scene.get_node("UILayer/HUD")
+@onready var hud := get_tree().current_scene.get_node_or_null("UILayer/HUD")
 
 var speed: float = 0.0
 
@@ -25,17 +25,14 @@ func _ready():
 	
 	speed = base_speed
 	
-	target_x = choose(lane_positions)
+	target_x = lane_positions.pick_random()
 	is_moving = true
 	position.y = 200
 
 func _process(delta):
-	
-	if hud:
-		var fish_count : int = hud.fish_count
-		speed = base_speed + float(fish_count) * speed_per_fish
-	
 	if is_moving:
+		if hud:
+			speed = base_speed + float(hud.fish_count) * speed_per_fish
 		move_towards_lane(delta)
 		
 
@@ -71,14 +68,10 @@ func _on_drop_timer_timeout():
 		get_parent().add_child(pelotita)
 
 func _on_timer_timeout():
-	#limite 10 segundos, podemos ajustarlo para la dificultad
 	is_waiting = false
-	var new_x = choose(lane_positions)
-	while abs(new_x - target_x) < 5:
-		new_x = choose(lane_positions)
-	target_x = new_x
+	if lane_positions.size() > 1:
+		var new_x = lane_positions.pick_random()
+		while abs(new_x - target_x) < 5:
+			new_x = lane_positions.pick_random()
+		target_x = new_x
 	is_moving = true
-
-func choose(array):
-	array.shuffle()
-	return array.front()

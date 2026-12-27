@@ -7,42 +7,44 @@ var music_nivel := preload("res://Sonido/Musica/der otter.mp3")
 var music_volume := 0.0
 
 
+var _last_scene: Node = null
+
+
 func _ready():
-	# Detectar cambio de escena
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	player.finished.connect(_on_player_finished)
 	get_tree().tree_changed.connect(_on_scene_changed)
 	load_settings()
-	
-func _process(_delta: float) -> void:
-	if not player.playing:
-		player.play()
+	_on_scene_changed()
+
+func _on_player_finished() -> void:
+	player.play()
+
 func set_music_volume(value: float):
 	music_volume = value
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), value)
 	save_settings()
 
-func _on_scene_changed(data = null):
-
+func _on_scene_changed():
 	var tree = get_tree()
 	if not is_instance_valid(tree):
 		return
 	var scene = tree.current_scene
-	if not is_instance_valid(scene):
+	if not is_instance_valid(scene) or scene == _last_scene:
 		return
-	var path := str(scene.scene_file_path)
+	_last_scene = scene
 
-
-	if "main_menu" in path.to_lower():
-		_play_music(music_menu)
-
-	elif "thegame" in path.to_lower():
-		_play_music(music_nivel)
+	var path := str(scene.scene_file_path).to_lower()
+	if "thegame" in path:
+		_play_music(music_nivel, true)
 	else:
-		_play_music(music_menu)
-func _play_music(stream: AudioStream):
-	# Si ya está sonando esta música, no la cambies
-	if player.stream == stream:
+		_play_music(music_menu, false)
+
+func _play_music(stream: AudioStream, restart: bool = false):
+	if not restart and player.stream == stream and player.playing:
 		return
 
+	player.stop()
 	player.stream = stream
 	player.play()
 func save_settings():

@@ -51,15 +51,10 @@ func _on_area_entered(area: Area2D) -> void:
 		var rod = area.get_parent()  # la caña
 		if rod and "fish_hooked" in rod:
 			if rod.fish_hooked == null:
-				print("El pez se enganchó")
 				rod.fish_hooked = self
 				hooked = true
 				target_bait = area
-				if(is_golden):
-					rod.dorado_en = true
-					print("DORADOOOOOOOO")
-				else:
-					rod.dorado_en = false
+				rod.dorado_en = is_golden
 
 func make_golden():
 	is_golden = true

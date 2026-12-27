@@ -11,6 +11,7 @@ signal movement_finished(level: int)
 @onready var origin: Marker2D = $Origin
 @onready var line: Line2D = $Line
 @onready var bait: Node2D = $Bait
+@onready var hud: Control = get_tree().current_scene.get_node_or_null("UILayer/HUD")
 var fish_hooked: Area2D = null
 var dorado_en:= false
 var level := 0            # 0 = retraída, 1 = media, 2 = profunda
@@ -28,6 +29,7 @@ func _ready() -> void:
 	
 	rope_len = level_lengths[0]
 	_redraw()
+	set_process(false)
 
 func _process(_dt: float) -> void:
 	_redraw()
@@ -43,27 +45,29 @@ func _redraw() -> void:
 	bait.global_position = end
 
 func lower_one_level() -> void:
-
-	if level == 0:
-		SfxControler.splash()
-
 	if level < level_lengths.size() - 1:
+		if level == 0:
+			SfxControler.splash()
 		_set_level(level + 1)
-	SfxControler.canas()
+		SfxControler.canas()
 
 
 func raise_one_level() -> void:
 	if level > 0:
 		_set_level(level - 1)
-	SfxControler.canas()
+		SfxControler.canas()
+
 func _set_level(new_level: int) -> void:
 	level = clamp(new_level, 0, level_lengths.size() - 1)
 	var target := level_lengths[level]
 	if tween and tween.is_running():
 		tween.kill()
+	set_process(true)
 	tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "rope_len", target, move_time)
 	tween.finished.connect(func():
+		_redraw()
+		set_process(false)
 		emit_signal("movement_finished", level)
 	)
 
@@ -84,8 +88,7 @@ func notify_fish_caught() -> void:
 		cantidad = 1
 		SfxControler.pezcar()
 	
-	fish_caught_count+=cantidad
-	var hud = get_tree().current_scene.get_node("UILayer/HUD")
+	fish_caught_count += cantidad
 	if hud and hud.has_method("set_fish_count"):
 		hud.set_fish_count(fish_caught_count)
 	ScoreManager.score += cantidad

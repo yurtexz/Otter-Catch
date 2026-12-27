@@ -37,8 +37,6 @@ func _cache_lanes() -> void:
 
 	if lanes_y.is_empty():
 		push_warning("No encontré Marker2D dentro de 'Lanes'.")
-	else:
-		print("Lanes Y:", lanes_y)
 
 func _on_timer_timeout() -> void:
 	if lanes_y.is_empty():
@@ -51,9 +49,8 @@ func _on_timer_timeout() -> void:
 	# 2) Tamaño de pantalla
 	var vp_size: Vector2 = get_viewport().get_visible_rect().size
 
-	# 3) De qué lado sale (si quieres siempre por la izquierda, deja from_left = true)
-	var from_left := randf() < 0.5
-	from_left = true
+	# 3) De qué lado sale (siempre desde la izquierda)
+	var from_left := true
 
 	var start_x := -40.0 if from_left else vp_size.x + 40.0
 
@@ -71,23 +68,18 @@ func _on_timer_timeout() -> void:
 	if not use_beer:
 		cont += 1
 		if cont % 5 == 0:
-			speed_range += 20
+			speed_range = min(speed_range + 20, 400)
 		if "speed" in obj:
 			obj.speed = speed_range
+		if lane_index == 2 and randf() < GOLDEN_CHANCE and obj.has_method("make_golden"):  # SOLO lane 3
+			obj.make_golden()
 	else:
 		# Cerveza puede ir un poco más rápida o igual
 		if "speed" in obj:
 			obj.speed = speed_range + 30
-	if not use_beer:
-		if lane_index == 2:  # SOLO lane 3
-			if randf() < GOLDEN_CHANCE:
-				if obj.has_method("make_golden"):
-					obj.make_golden()
 	# Dirección según lado
 
 	if obj.has_method("set_move_from_left"):
 		obj.set_move_from_left(from_left)
 
 	add_child(obj)
-
-	timer.start()

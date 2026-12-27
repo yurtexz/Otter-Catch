@@ -14,6 +14,8 @@ extends CharacterBody2D
 @onready var cor2 := $"../../RedHeart16x17"
 @onready var cor3 := $"../../RedHeart16x18"
 
+const GAME_OVER_SCENE := preload("res://GameOver/Gameover.tscn")
+
 # Umbrales del gesto
 const SWIPE_TIME_MAX := 0.60
 const SWIPE_RATIO_MAX := 0.8
@@ -80,8 +82,6 @@ func _cache_holes() -> void:
 	hole_x.sort()
 	if hole_x.is_empty():
 		push_warning("No encontré Marker2D dentro de 'Holes'.")
-	else:
-		print(">>> hole_x cargado: ", hole_x)  # DEBUG
 
 func _unhandled_input(event: InputEvent) -> void:
 	# --- TOUCH (móvil) ---
@@ -147,20 +147,12 @@ func _try_move_to_hole(next_idx: int) -> void:
 
 	# si se intenta ir más allá de los extremos, no hacemos nada
 	if next_idx < 0 or next_idx > hole_x.size() - 1:
-		print(">>> intento salir de rango, next_idx=", next_idx)
 		return
 
 	current_index = next_idx
 
 	var offset_x := -20.0  # izquierda del hoyo
-	var base_x := hole_x[current_index]
-	var target_x := base_x + offset_x
-
-	print(">>> mover a índice ", current_index, 
-		" base_x=", base_x, 
-		" offset_x=", offset_x, 
-		" target_x=", target_x)
-
+	var target_x := hole_x[current_index] + offset_x
 	var target := Vector2(target_x, hole_y)
 	_tween_to(target)
 
@@ -199,26 +191,32 @@ func _on_rod_retracted() -> void:
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if (area.name == "Pelotita"):
+	if area.name == "Pelotita":
+		area.queue_free()
 		take_hit()
 		SfxControler.sonarCaca()
-func game_over():
-	# Pausar todo el juego
-	var game_over_screen = load("res://GameOver/Gameover.tscn").instantiate()
+
+func game_over() -> void:
+	if get_tree().paused:
+		return
+	var game_over_screen := GAME_OVER_SCENE.instantiate()
 	get_tree().current_scene.add_child(game_over_screen)
 	get_tree().paused = true
-	
-	
-func take_hit(_source: String = "") -> void:
-	vida -= 1
+
+func _update_hearts() -> void:
 	cor1.visible = vida >= 1
 	cor2.visible = vida >= 2
 	cor3.visible = vida >= 3
 
+func take_hit(_source: String = "") -> void:
+	if vida <= 0:
+		return
+	vida = max(vida - 1, 0)
+	_update_hearts()
+
 	if vida <= 0:
 		game_over()
-func take_life():
-	vida += 1
-	cor1.visible = vida >= 1
-	cor2.visible = vida >= 2
-	cor3.visible = vida >= 3
+
+func take_life() -> void:
+	vida = min(vida + 1, 3)
+	_update_hearts()

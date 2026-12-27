@@ -10,16 +10,10 @@ var posiciones_posibles = [
 ]
 
 var pato_estatico: Node2D
-#var pato_perseguidor: Node2D
 
-func _process(_delta):
-	if not pato_estatico or not is_instance_valid(pato_estatico):
+func _ready():
+	if pato_estatico_scene:
 		pato_estatico = pato_estatico_scene.instantiate()
 		add_child(pato_estatico)
 		pato_estatico.lane_positions = posiciones_posibles
 		pato_estatico.pelotita_scene = pelotita_scene
-	
-	#if not pato_perseguidor or not is_instance_valid(pato_perseguidor):
-		#pato_perseguidor = pato_perseguidor_scene.instantiate()
-		#add_child(pato_perseguidor)
-		#pato_perseguidor.pelotita_scene = pelotita_scene
